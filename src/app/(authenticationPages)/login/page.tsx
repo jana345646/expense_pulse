@@ -94,16 +94,16 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <div className="w-full h-full flex flex-row px-14 justify-between items-start bg-[#101039] pt-13">
-      <div className="w-xl flex flex-col gap-7">
+    <div className="w-full h-full flex flex-col items-center gap-10 px-4 pt-8 pb-10 bg-[#101039] md:flex-row md:pt-13 lg:flex-row lg:items-start lg:justify-between lg:gap-8 lg:px-14">
+      <div className="w-full max-w-xl flex flex-col gap-5 md:gap-7 lg:flex-1">
         <p className="font-outfit font-normal text-[#A5A5BD] text-xs">
           SMART INSIGHTS, ZERO COMPLEXITY
         </p>
-        <p className="font-outfit font-normal text-7xl text-white">
+        <p className="font-outfit font-normal text-4xl text-white md:text-6xl lg:text-7xl">
           Good to have you back
         </p>
 
-        <div className="relative w-[584px] h-[240px]">
+        <div className="relative w-full max-w-[584px] h-[200px] md:h-[240px] hidden md:block">
           <Image
             src="/rotatingRing.png"
             // to take the whole width , and height of the parent , == to absolute
@@ -115,16 +115,16 @@ export default function Login() {
             alt="Rotating orange ring"
           />
 
-          <div className=" w-[230px] flex flex-col bg-white rounded-2xl p-5 -rotate-[7deg] absolute bottom-1 left-1">
+          <div className="w-[200px] flex flex-col bg-white rounded-2xl p-4 -rotate-[7deg] absolute bottom-1 left-1 md:w-[230px] md:p-5">
             <p className="font-outfit font-normal text-[#77778F] text-xs">
               Financial Overview
             </p>
-            <p className="font-outfit font-normal text-[#17172F] text-xl">
+            <p className="font-outfit font-normal text-[#17172F] text-base md:text-xl">
               Total wealth secured
             </p>
           </div>
 
-          <div className="w-[118px] flex flex-col bg-[#FF9815] rounded-xl p-4 rotate-[8deg] absolute top-2 right-6">
+          <div className="w-[118px] flex flex-col bg-[#FF9815] rounded-xl p-4 rotate-[8deg] absolute top-2 right-2 md:right-6">
             <p className="font-outfit font-normal text-[#17172F] text-2xl">
               +10.2%
             </p>
@@ -133,17 +133,17 @@ export default function Login() {
             </p>
           </div>
         </div>
-        <p className="font-outfit font-normal text-[#A5A5BD] text-sm">
+        <p className="font-outfit font-normal text-[#A5A5BD] text-sm hidden md:block">
           Clarity in every transaction, confidence in every move
         </p>
       </div>
 
-      <div className="w-xl flex flex-col pt-10 px-10 bg-white rounded-3xl gap-5">
+      <div className="w-full max-w-xl flex flex-col pt-6 px-5 bg-white rounded-3xl gap-5 md:pt-10 md:px-10 lg:flex-1 lg:min-w-0">
         <div className="flex flex-col gap-2">
           <p className="font-outfit font-normal text-[#9090A8] text-xs leading-[10px]">
             YOUR DASHBOARD IS READY
           </p>
-          <p className="font-outfit font-normal text-[#17172F] text-3xl leading-[30px] mb-2">
+          <p className="font-outfit font-normal text-[#17172F] text-2xl leading-[30px] mb-2 md:text-3xl">
             Let’s get you in
           </p>
           <p className="font-outfit font-normal text-[#85859B] text-sm mb-2">
@@ -179,7 +179,7 @@ export default function Login() {
             // ... to can spread the properties that will be returned from the register function (onchange , onblur , name , ref)
 
             {...register("email")}
-            className="w-full font-outfit p-3 rounded-lg bg-[#F7F7FB] border border-[#E9EAF5] text-[#A0A0B4] text-xs outline-none my-3"
+            className="w-full font-outfit p-3 rounded-lg bg-[#F7F7FB] border border-[#E9EAF5] text-[#A0A0B4] text-base outline-none my-3 md:text-xs"
             placeholder="your.email@expensepulse.com"
           />
           {errors.email && (
@@ -196,7 +196,7 @@ export default function Login() {
               id="password"
               type={showPassword ? "text" : "password"}
               {...register("password")}
-              className="w-full font-outfit p-3 rounded-lg bg-[#F7F7FB] border border-[#E9EAF5] text-[#A0A0B4] text-sm outline-none my-3"
+              className="w-full font-outfit p-3 pr-10 rounded-lg bg-[#F7F7FB] border border-[#E9EAF5] text-[#A0A0B4] text-base outline-none my-3 md:text-sm"
             />
 
             <button
