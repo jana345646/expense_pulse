@@ -18,11 +18,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { LoaderCircle, Eye, EyeOff } from "lucide-react";
 
-import Link from "next/link";
-
 import { useState } from "react";
 
 import AuthLayout from "@/components/AuthLayout";
+
+import AuthFlipCard from "@/components/AuthFlipCard";
 
 export default function Login() {
   // userouter returns an object with the functions we can use to navigate between the pages
@@ -92,103 +92,107 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <AuthLayout
-      heroTitle="Good to have you back"
-      badgeText="YOUR DASHBOARD IS READY"
-      cardTitle="Let’s get you in"
-      cardSubTitle="Pick up right where you left off"
-    >
-      <form
-        className="flex flex-col"
-        onSubmit={handleSubmit(onSubmit)}
-        noValidate
+    <AuthLayout>
+      <AuthFlipCard
+        targetPath="/signup"
+        flipDirection="right"
+        buttonText="Create an account"
       >
-        {errors.root && (
-          <span
-            role="alert"
-            className="text-center text-md mb-2 rounded-xl border border-red-200 bg-red-50 text-red-700 py-3"
+        <form
+          className="flex flex-col"
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+        >
+          <div className="flex flex-col gap-5 mb-3">
+            <p className="font-outfit text-[#9090A8] text-xs leading-[10px]">
+              YOUR DASHBOARD IS READY
+            </p>
+
+            <p className="font-outfit text-3xl leading-[10px]">
+              Let's get you in
+            </p>
+
+            <p className="font-outfit font-normal text-[#85859B] text-sm mb-2">
+              Pick up right where you left off
+            </p>
+          </div>
+          {errors.root && (
+            <span
+              role="alert"
+              className="text-center text-md mb-2 rounded-xl border border-red-200 bg-red-50 text-red-700 py-3"
+            >
+              No account found with this email
+            </span>
+          )}
+
+          <label
+            // htmlfor and id to connect the label with the input as when the user clicksa on the label the cursor will be displayed inside the input
+
+            htmlFor="email"
+            className="font-outfit text-[#17172F] text-sm"
           >
-            No account found with this email
-          </span>
-        )}
-
-        <label
-          // htmlfor and id to connect the label with the input as when the user clicksa on the label the cursor will be displayed inside the input
-
-          htmlFor="email"
-          className="font-outfit font-normal text-[#17172F] text-sm"
-        >
-          Email address
-        </label>
-        <input
-          id="email"
-          type="email"
-          // ... to can spread the properties that will be returned from the register function (onchange , onblur , name , ref)
-
-          {...register("email")}
-          className="w-full font-outfit p-3 rounded-lg bg-[#F7F7FB] border border-[#E9EAF5] text-[#A0A0B4] text-base outline-none my-3 md:text-xs"
-          placeholder="your.email@expensepulse.com"
-        />
-        {errors.email && (
-          <p className="text-red-500 text-xs">{errors.email.message}</p>
-        )}
-        <label
-          htmlFor="password"
-          className="font-outfit font-normal text-[#17172F] text-sm mt-3"
-        >
-          Password
-        </label>
-        <div className="relative w-full">
+            Email address
+          </label>
           <input
-            id="password"
-            type={showPassword ? "text" : "password"}
-            {...register("password")}
-            className="w-full font-outfit p-3 pr-10 rounded-lg bg-[#F7F7FB] border border-[#E9EAF5] text-[#A0A0B4] text-base outline-none my-3 md:text-sm"
+            id="email"
+            type="email"
+            // ... to can spread the properties that will be returned from the register function (onchange , onblur , name , ref)
+
+            {...register("email")}
+            className="w-full font-outfit p-3 rounded-lg bg-[#F7F7FB] border border-[#E9EAF5] text-[#A0A0B4] text-base outline-none my-3 md:text-xs"
+            placeholder="your.email@expensepulse.com"
           />
-
-          <button
-            type="button"
-            onClick={() => setShowPassword((prev) => !prev)}
-            // for the screen readers
-
-            aria-label={showPassword ? "Hide password" : "Show password"}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#85859B] cursor-pointer"
+          {errors.email && (
+            <p className="text-red-500 text-xs">{errors.email.message}</p>
+          )}
+          <label
+            htmlFor="password"
+            className="font-outfit font-normal text-[#17172F] text-sm mt-3"
           >
-            {showPassword ? (
-              <EyeOff className="w-4 h-4" />
+            Password
+          </label>
+          <div className="relative w-full">
+            <input
+              id="password"
+              type={showPassword ? "text" : "password"}
+              {...register("password")}
+              className="w-full font-outfit p-3 pr-10 rounded-lg bg-[#F7F7FB] border border-[#E9EAF5] text-[#A0A0B4] text-base outline-none my-3 md:text-sm"
+            />
+
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              // for the screen readers
+
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#85859B] cursor-pointer"
+            >
+              {showPassword ? (
+                <EyeOff className="w-4 h-4" />
+              ) : (
+                <Eye className="w-4 h-4" />
+              )}
+            </button>
+          </div>
+
+          {errors.password && (
+            <p className="text-red-500 text-xs">{errors.password.message}</p>
+          )}
+          <button
+            className="w-full p-3 rounded-lg bg-[#FF9815] font-bold text-md text-white mt-5 mb-1 cursor-pointer flex justify-center"
+            // when we click on it this is the event , so the onsumbit will be rendered
+
+            type="submit"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? (
+              <LoaderCircle className="w-5 h-5 animate-spin" />
             ) : (
-              <Eye className="w-4 h-4" />
+              "login"
             )}
           </button>
-        </div>
-
-        {errors.password && (
-          <p className="text-red-500 text-xs">{errors.password.message}</p>
-        )}
-        <button
-          className="w-full p-3 rounded-lg bg-[#FF9815] font-bold text-md text-white mt-5 mb-1 cursor-pointer flex justify-center"
-          // when we click on it this is the event , so the onsumbit will be rendered
-
-          type="submit"
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? (
-            <LoaderCircle className="w-5 h-5 animate-spin" />
-          ) : (
-            "login"
-          )}
-        </button>
-
-        <div className="flex flex-col items-center gap-3 my-4">
-          <div className="w-full h-[1px] bg-[#C4C0C0]"></div>
-          <Link
-            className="font-outfit font-bold text-md text-[#D47B06] cursor-pointer"
-            href={"/signup"}
-          >
-            Create an account
-          </Link>
-        </div>
-      </form>
+        </form>
+      </AuthFlipCard>
     </AuthLayout>
   );
 }

@@ -10,3 +10,31 @@
   --font-outfit: var(--font-outfit);
   --font-poppins: var(--font-poppins);
 }
+
+/*we make the animation code in this file because we will use it in multiple pages*/
+
+/*transform-style: this property defines how the child elements are positioned. 
+preserve-3d: this value allows the child elements to maintain their 3D positioning instead of being flattened into 2D
+
+transform: this is the property that allow us to make animations on the element
+perspective: the depth of the flip when the number decreases the depth will be sharper
+rotateY: to flip the card on the y axis , 0deg means that there is no roation now and the start point of the rotation is from 0deg
+transition: this property makes the animation to be done gradually 
+transform: to make the transition on the transform (animation)
+0.65s: this is the whole time of the animation process
+linear: the animation speed will be the same from the beggining till the end
+*/
+
+.auth-box {
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateY(0deg);
+  transition: transform 0.65s linear;
+}
+
+.flip-out-right {
+  transform: perspective(1000px) rotateY(90deg);
+}
+
+.flip-out-left {
+  transform: perspective(1000px) rotateY(-90deg);
+}
