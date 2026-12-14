@@ -9,6 +9,8 @@ export const loginSchema = z.object({
   email: z
     .string()
     .min(1, { message: "The email is required" })
+    .toLowerCase()
+    .trim()
 
     //email is a method to check if the email is valid
 
@@ -21,7 +23,7 @@ export const loginSchema = z.object({
     // the second argument is written in an object due to the syntax and because that it can hold multiple properties
 
     .string()
-    .min(6, { message: "The password must be at least 6 characters" }),
+    .min(8, { message: "The password must be at least 8 characters" }),
 });
 
 // infer is a method that will automatically detect the type of the schema
