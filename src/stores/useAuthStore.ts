@@ -26,6 +26,7 @@ interface AuthState {
 
   login: (userData: User) => { success: boolean; error?: string };
   logout: () => void;
+  signup: (userData: User) => { success: boolean; error?: string };
 }
 
 // create returns a hook that we can use to reach data from store
@@ -34,7 +35,7 @@ interface AuthState {
 
 // we create the store inside the persist to be stored in the local storage
 
-// persist takes 2 parameters the function that we will use to change in the states (that take the set as a parameter) , and an object with informations about the persist process
+// persist takes 2 parameters the function that we will use to change in the states (that take the set and get as a parameters) , and an object with informations about the persist process
 
 // set returns the object that contains the data of the store
 
@@ -51,20 +52,34 @@ export const useAuthStore = create<AuthState>()(
       login: (userData) => {
         const currentUser = get().user;
 
-        if (currentUser?.email.toLowerCase() === userData.email.toLowerCase()) {
+        if (currentUser?.email === userData.email) {
           set({ isAuthenticated: true });
           return { success: true };
         } else {
           set({ isAuthenticated: false });
           return {
             success: false,
-            error: "No account found with this email. ",
+            error: "No account found with this email",
           };
         }
       },
 
       logout: () => set({ isAuthenticated: false }),
+      signup: (userData) => {
+        const currentUser = get().user;
+
+        if (currentUser?.email === userData.email) {
+          set({ isAuthenticated: false });
+          return {
+            success: false,
+            error: "An account with this email already exists",
+          };
+        }
+        set({ user: userData, isAuthenticated: true });
+        return { success: true };
+      },
     }),
+
     {
       name: "Authentication Data",
     },

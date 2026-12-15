@@ -37,7 +37,9 @@ export default function Login() {
 
   // const we use it to make a variable for each property we destruct it
 
-  // setError is a function by it we can create an error and store errors
+  // setError is a function by it we can display the errors that we create it in the store
+
+  // errors is a function that holds all the form errors
 
   // isSubmitting is a boolean value which tell us if the submitting process is doing now or no
 
@@ -62,7 +64,7 @@ export default function Login() {
 
   // we use async to simualte that this function will take time to be rendered
 
-  // setTimeOut donn;t return a promise and we cant use await without a promise so we cretae a promise with new keyword
+  // setTimeOut don't return a promise and we can't use await without a promise so we cretae a promise with new keyword
 
   // resolve is a built in function which tells the promise that the function is done and to continue the rest of the code
 
@@ -121,7 +123,7 @@ export default function Login() {
               role="alert"
               className="text-center text-md mb-2 rounded-xl border border-red-200 bg-red-50 text-red-700 py-3"
             >
-              No account found with this email
+              {errors.root.message}
             </span>
           )}
 
