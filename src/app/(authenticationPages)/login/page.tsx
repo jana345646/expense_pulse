@@ -16,13 +16,13 @@ import { loginSchema, loginFormData } from "@/schemas/loginSchema";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { LoaderCircle, Eye, EyeOff } from "lucide-react";
-
-import { useState } from "react";
+import { LoaderCircle } from "lucide-react";
 
 import AuthLayout from "@/components/AuthLayout";
 
 import AuthFlipCard from "@/components/AuthFlipCard";
+
+import PasswordInput from "@/components/PasswordInput";
 
 export default function Login() {
   // userouter returns an object with the functions we can use to navigate between the pages
@@ -91,8 +91,6 @@ export default function Login() {
     }
   };
 
-  const [showPassword, setShowPassword] = useState(false);
-
   return (
     <AuthLayout>
       <AuthFlipCard
@@ -147,39 +145,14 @@ export default function Login() {
           {errors.email && (
             <p className="text-red-500 text-xs">{errors.email.message}</p>
           )}
-          <label
-            htmlFor="password"
-            className="font-outfit font-normal text-[#17172F] text-sm mt-3"
-          >
-            Password
-          </label>
-          <div className="relative w-full">
-            <input
-              id="password"
-              type={showPassword ? "text" : "password"}
-              {...register("password")}
-              className="w-full font-outfit p-3 pr-10 rounded-lg bg-[#F7F7FB] border border-[#E9EAF5] text-[#A0A0B4] text-base outline-none my-3 md:text-sm"
-            />
 
-            <button
-              type="button"
-              onClick={() => setShowPassword((prev) => !prev)}
-              // for the screen readers
+          <PasswordInput
+            label="Password"
+            id="password"
+            register={register("password")}
+            error={errors.password?.message}
+          />
 
-              aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#85859B] cursor-pointer"
-            >
-              {showPassword ? (
-                <EyeOff className="w-4 h-4" />
-              ) : (
-                <Eye className="w-4 h-4" />
-              )}
-            </button>
-          </div>
-
-          {errors.password && (
-            <p className="text-red-500 text-xs">{errors.password.message}</p>
-          )}
           <button
             className="w-full p-3 rounded-lg bg-[#FF9815] font-bold text-md text-white mt-5 mb-1 cursor-pointer flex justify-center"
             // when we click on it this is the event , so the onsumbit will be rendered

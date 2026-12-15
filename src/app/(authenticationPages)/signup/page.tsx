@@ -16,6 +16,8 @@ import { useRouter } from "next/navigation";
 
 import { LoaderCircle, Eye, EyeOff } from "lucide-react";
 
+import PasswordInput from "@/components/PasswordInput";
+
 export default function Signup() {
   const router = useRouter();
   const signup = useAuthStore((state) => state.signup);
@@ -124,42 +126,20 @@ export default function Signup() {
           </div>
           <div className="flex gap-4 items-center justify-center">
             <div className="flex flex-col">
-              <label
-                htmlFor="password"
-                className="font-outfit text-[#17172F] text-sm"
-              >
-                Password
-              </label>
-              <input
-                type="password"
+              <PasswordInput
+                label="Password"
                 id="password"
-                className="w-3xs font-outfit p-3 rounded-lg bg-[#F7F7FB] border border-[#E9EAF5] text-[#A0A0B4] text-base outline-none my-3 md:text-xs"
-                {...register("password")}
+                register={register("password")}
+                error={errors.password?.message}
               />
-              {errors.password && (
-                <p className="text-red-500 text-xs">
-                  {errors.password.message}
-                </p>
-              )}
             </div>
             <div className="flex flex-col">
-              <label
-                htmlFor="confirm-password"
-                className="font-outfit text-[#17172F] text-sm"
-              >
-                Confirm Password
-              </label>
-              <input
-                type="password"
-                id="confirm-password"
-                className="w-3xs font-outfit p-3 rounded-lg bg-[#F7F7FB] border border-[#E9EAF5] text-[#A0A0B4] text-base outline-none my-3 md:text-xs"
-                {...register("confirmPassword")}
+              <PasswordInput
+                label="confirmPassword"
+                id="confirmPassword"
+                register={register("confirmPassword")}
+                error={errors.confirmPassword?.message}
               />
-              {errors.confirmPassword && (
-                <p className="text-red-500 text-xs">
-                  {errors.confirmPassword.message}
-                </p>
-              )}
             </div>
           </div>
 
