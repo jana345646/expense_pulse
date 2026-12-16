@@ -60,16 +60,16 @@ export default function Signup() {
         buttonText="Already have an account? login"
       >
         <form
-          className="flex flex-col gap-1"
+          className="flex flex-col max-w-xl w-full"
           onSubmit={handleSubmit(onSubmit)}
           noValidate
         >
           <div className="flex flex-col gap-5 mb-3">
-            <p className="font-outfit text-[#9090A8] text-xs leading-[10px]">
+            <p className="font-outfit text-[#9090A8] text-xs">
               GET STARTED IN SECONDS
             </p>
 
-            <p className="font-outfit text-3xl leading-[10px]">
+            <p className="font-outfit text-2xl md:text-3xl">
               Create your account
             </p>
 
@@ -80,13 +80,13 @@ export default function Signup() {
           {errors.root && (
             <span
               role="alert"
-              className="text-center text-md mb-2 rounded-xl border border-red-200 bg-red-50 text-red-700 py-3"
+              className=" text-base text-center mb-2 p-3 rounded-xl border border-red-200 bg-red-50 text-red-700"
             >
               {errors.root.message}
             </span>
           )}
-          <div className="flex gap-4 items-center justify-center">
-            <div className="felx flex-col">
+          <div className="grid grid-cols-1 md:grid-cols-2 md:gap-4">
+            <div className="flex flex-col">
               <label
                 htmlFor="name"
                 className="font-outfit text-[#17172F] text-sm"
@@ -96,11 +96,11 @@ export default function Signup() {
               <input
                 type="text"
                 id="name"
-                className="w-3xs font-outfit p-3 rounded-lg bg-[#F7F7FB] border border-[#E9EAF5] text-[#A0A0B4] text-base outline-none my-3 md:text-xs"
+                className="w-full font-outfit p-3 rounded-lg bg-[#F7F7FB] border border-[#E9EAF5] text-[#A0A0B4] text-base outline-none my-3 md:text-sm"
                 {...register("fullName")}
               />
               {errors.fullName && (
-                <p className="text-red-500 text-xs">
+                <p className="text-red-500 text-xs h-2">
                   {errors.fullName.message}
                 </p>
               )}
@@ -115,16 +115,18 @@ export default function Signup() {
               <input
                 type="email"
                 id="email"
-                className="w-3xs font-outfit p-3 rounded-lg bg-[#F7F7FB] border border-[#E9EAF5] text-[#A0A0B4] text-base outline-none my-3 md:text-xs"
+                className="w-full font-outfit p-3 rounded-lg bg-[#F7F7FB] border border-[#E9EAF5] text-[#A0A0B4] text-base outline-none my-3 md:text-sm"
                 placeholder="your.email@expensepulse.com"
                 {...register("email")}
               />
               {errors.email && (
-                <p className="text-red-500 text-xs">{errors.email.message}</p>
+                <p className="text-red-500 text-xs h-2">
+                  {errors.email.message}
+                </p>
               )}
             </div>
           </div>
-          <div className="flex gap-4 items-center justify-center">
+          <div className=" grid grid-cols-1 md:grid-cols-2 md:gap-4">
             <div className="flex flex-col">
               <PasswordInput
                 label="Password"
@@ -144,7 +146,7 @@ export default function Signup() {
           </div>
 
           <button
-            className="w-full p-3 rounded-lg bg-[#FF9815] font-bold text-md text-white mt-5 mb-1 cursor-pointer flex justify-center"
+            className="w-full p-3 rounded-lg bg-[#FF9815] font-bold text-base text-white mt-5 mb-1 cursor-pointer flex justify-center"
             // when we click on it this is the event , so the onsumbit will be rendered
             type="submit"
             disabled={isSubmitting}

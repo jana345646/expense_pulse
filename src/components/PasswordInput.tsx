@@ -35,7 +35,7 @@ export default function PasswordInput({
         <input
           id={id}
           type={showPassword ? "text" : "password"}
-          // this display the properties and the functions that returned from the register function to the input
+          // this display the properties and the functions that returned from the register function to the element
           {...register}
           className="w-full font-outfit p-3 pr-10 rounded-lg bg-[#F7F7FB] border border-[#E9EAF5] text-[#A0A0B4] text-base outline-none my-3 md:text-sm"
         />
@@ -54,7 +54,7 @@ export default function PasswordInput({
         </button>
       </div>
 
-      {error && <p className="text-red-500 text-xs">{error}</p>}
+      {error && <p className="text-red-500 text-xs h-5">{error}</p>}
     </>
   );
 }

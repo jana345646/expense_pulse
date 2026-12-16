@@ -11,7 +11,7 @@ type AuthLayoutProps = {
 
 export default function AuthLayout({ children }: AuthLayoutProps) {
   return (
-    <div className="w-full h-full flex flex-col items-center gap-10 px-4 pt-8 pb-10 bg-[#101039] md:flex-row md:pt-13 lg:flex-row lg:items-start lg:justify-between lg:gap-8 lg:px-14">
+    <div className="w-full h-full flex flex-col items-center gap-10 px-4 pt-8 pb-10 bg-[#101039] md:flex-row md:pt-13 lg:flex-row lg:items-start lg:justify-between lg:gap-8 lg:px-14 overflow-clip ">
       <div className="w-full max-w-xl flex flex-col gap-5 md:gap-7 lg:flex-1">
         <p className="font-outfit font-normal text-[#A5A5BD] text-xs">
           SMART INSIGHTS, ZERO COMPLEXITY

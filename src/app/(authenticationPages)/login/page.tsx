@@ -99,12 +99,12 @@ export default function Login() {
         buttonText="Create an account"
       >
         <form
-          className="flex flex-col"
+          className="flex flex-col max-w-xl w-full"
           onSubmit={handleSubmit(onSubmit)}
           noValidate
         >
           <div className="flex flex-col gap-5 mb-3">
-            <p className="font-outfit text-[#9090A8] text-xs leading-[10px]">
+            <p className="font-outfit text-[#9090A8] text-xs">
               YOUR DASHBOARD IS READY
             </p>
 
@@ -119,7 +119,7 @@ export default function Login() {
           {errors.root && (
             <span
               role="alert"
-              className="text-center text-md mb-2 rounded-xl border border-red-200 bg-red-50 text-red-700 py-3"
+              className=" text-base text-center mb-2 p-3 rounded-xl border border-red-200 bg-red-50 text-red-700"
             >
               {errors.root.message}
             </span>
@@ -139,11 +139,11 @@ export default function Login() {
             // ... to can spread the properties that will be returned from the register function (onchange , onblur , name , ref)
 
             {...register("email")}
-            className="w-full font-outfit p-3 rounded-lg bg-[#F7F7FB] border border-[#E9EAF5] text-[#A0A0B4] text-base outline-none my-3 md:text-xs"
+            className="w-full font-outfit p-3 rounded-lg bg-[#F7F7FB] border border-[#E9EAF5] text-[#A0A0B4] text-base outline-none my-3 md:text-sm"
             placeholder="your.email@expensepulse.com"
           />
           {errors.email && (
-            <p className="text-red-500 text-xs">{errors.email.message}</p>
+            <p className="text-red-500 text-xs h-2">{errors.email.message}</p>
           )}
 
           <PasswordInput
@@ -154,7 +154,7 @@ export default function Login() {
           />
 
           <button
-            className="w-full p-3 rounded-lg bg-[#FF9815] font-bold text-md text-white mt-5 mb-1 cursor-pointer flex justify-center"
+            className="w-full p-3 rounded-lg bg-[#FF9815] font-bold text-base text-white mt-5 mb-1 cursor-pointer flex justify-center"
             // when we click on it this is the event , so the onsumbit will be rendered
 
             type="submit"
