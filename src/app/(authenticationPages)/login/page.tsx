@@ -103,14 +103,12 @@ export default function Login() {
           onSubmit={handleSubmit(onSubmit)}
           noValidate
         >
-          <div className="flex flex-col gap-5 mb-3">
+          <div className="flex flex-col gap-2 mb-3">
             <p className="font-outfit text-[#9090A8] text-xs">
               YOUR DASHBOARD IS READY
             </p>
 
-            <p className="font-outfit text-3xl leading-[10px]">
-              Let's get you in
-            </p>
+            <p className="font-outfit text-3xl">Let's get you in</p>
 
             <p className="font-outfit font-normal text-[#85859B] text-sm mb-2">
               Pick up right where you left off

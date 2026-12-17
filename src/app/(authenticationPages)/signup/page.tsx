@@ -64,7 +64,7 @@ export default function Signup() {
           onSubmit={handleSubmit(onSubmit)}
           noValidate
         >
-          <div className="flex flex-col gap-5 mb-3">
+          <div className="flex flex-col gap-2 mb-3">
             <p className="font-outfit text-[#9090A8] text-xs">
               GET STARTED IN SECONDS
             </p>
