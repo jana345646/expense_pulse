@@ -9,7 +9,7 @@ export default function DashboardLayout({
     <div className="flex min-h-screen">
       <Sidebar />
 
-      <main className="flex-1 bg-[#F8F9FA] p-6 text-slate-900">{children}</main>
+      <main className="flex-1 bg-[#F8F9FA] text-slate-900">{children}</main>
     </div>
   );
 }
